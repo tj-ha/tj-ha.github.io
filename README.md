@@ -1,6 +1,6 @@
 # Taejun Ha — Academic Homepage
 
-A clean, responsive, single-page academic website based on the supplied October 2026 LaTeX CV.
+A clean, responsive academic website (Home, About, Research, Publications, Experience) based on the LaTeX CV in the `CV_TJ` repository, last synced December 2026.
 
 ## Preview locally
 
@@ -27,4 +27,4 @@ GitHub may take a short time to publish changes. A custom domain is optional and
 
 The public CV is adapted from the uploaded CV. Phone numbers, GPAs, military-service detail, and TOEFL scores were intentionally omitted from the public PDF. The homepage likewise omits those fields. Please review all public content before publishing.
 
-Paper status labels follow the submitted CV as of October 2026 and have not been externally verified. Paper links are supplied only where a URL was present in the source CV. No backend or tracking script is used.
+Paper status labels follow the CV as of December 2026; journal volume and page numbers were checked against OpenAlex on 2026-12-16. Paper links are supplied only where a URL was present in the source CV. No backend or tracking script is used.

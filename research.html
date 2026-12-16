@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Research interests in wireless, communication and information theory for AI: edge and distributed learning, AI-native 6G, channel estimation, attention transformers and diffusion models.">
+  <meta name="description" content="Research interests: machine learning with generative models and probabilistic inference, estimation and information theory for learned models, and applications to wireless communications.">
   <meta name="theme-color" content="#f9faf9">
   <title>Research | Taejun Ha</title>
   <link rel="canonical" href="https://tj-ha.github.io/research.html">
@@ -26,26 +26,30 @@
   </header>
   <main id="main">
 <section class="page-hero container" aria-labelledby="page-title">
-    <p class="eyebrow">Wireless · Communication · Information for AI</p>
+    <p class="eyebrow">Machine learning · Probabilistic inference · Information theory</p>
     <h1 id="page-title">Research<span style="color:var(--accent)">.</span></h1>
-    <p class="page-lead">Wireless, communication, and information theory for AI, with current work on model-based learning for next-generation wireless systems.</p>
+    <p class="page-lead">Generative models and probabilistic inference, with estimation and information theory for learned models and applications to wireless communications.</p>
     
   </section>
 <section class="section" id="research" aria-labelledby="research-heading">
       <div class="container section-head">
         <div><h2 class="section-title" id="research-heading">Research interests</h2><p class="section-sub">Areas of interest</p></div>
         <div class="section-body">
-          <p>My research interests are in <strong>wireless, communication, and information theory for AI</strong>: wireless system design for distributed and edge learning and inference, AI-native 6G networks, and information-theoretic tools for estimation and learning under communication constraints.</p>
-          <p>My current work develops the learning side of this agenda at the wireless physical layer, especially <strong>attention-aided MMSE channel estimation</strong> and <strong>generative priors for joint channel estimation and decoding</strong>, closing the gap between strong statistical performance and practical inference complexity.</p>
+          <p>My research is in <strong>machine learning, with a focus on generative models and probabilistic inference</strong>: diffusion and score-based models as learned priors within structured message-passing inference (e.g., expectation propagation), attention transformers that produce interpretable linear estimators, and learning from noisy labels without clean ground truth.</p>
+          <p>I use <strong>estimation and information theory</strong> to keep the uncertainty of learned models valid and to quantify what mismatched priors cost downstream inference (e.g., mismatched estimation and relative entropy).</p>
+          <p>My applications are in <strong>wireless communications</strong>, where physical models and channel codes supply exact structure to combine with learned components: channel estimation, and joint estimation and decoding in coded MIMO. Broader interests include communication for AI: distributed estimation and learning under communication constraints, and AI-native 6G networks.</p>
           <div class="tags" aria-label="Research keywords">
-            <span class="tag">Wireless for AI</span>
-            <span class="tag">Communication for AI</span>
-            <span class="tag">Information Theory for AI</span>
-            <span class="tag">OFDM / MIMO</span>
-            <span class="tag">Channel Estimation</span>
+            <span class="tag">Generative Models</span>
+            <span class="tag">Diffusion / Score-Based Models</span>
+            <span class="tag">Probabilistic Inference</span>
+            <span class="tag">Expectation Propagation</span>
+            <span class="tag">Information Theory</span>
+            <span class="tag">Mismatched Estimation</span>
             <span class="tag">Attention Transformers</span>
-            <span class="tag">Diffusion Models</span>
-            <span class="tag">AI-Native 6G</span>
+            <span class="tag">Learning from Noisy Labels</span>
+            <span class="tag">Channel Estimation</span>
+            <span class="tag">Coded MIMO</span>
+            <span class="tag">Communication for AI</span>
           </div>
         </div>
       </div>
@@ -56,16 +60,16 @@
       <div class="section-body">
         <div class="research-focus-list">
           <article>
-            <h3>Model-based learning for channel estimation</h3>
-            <p>Attention-aided MMSE estimators for OFDM and MIMO receivers, learning linear estimation filters while keeping inference computationally efficient.</p>
+            <h3>Learned diffusion priors in message-passing receivers</h3>
+            <p>A learned diffusion denoiser used as a matrix-valued expectation-propagation site in a coded MIMO turbo receiver, with the channel mean taken from the network output and the covariance from its Jacobian. A Hermitian-PSD floor keeps the receiver stable when the learned Jacobian is indefinite. (C2)</p>
           </article>
           <article>
-            <h3>Learning from imperfect channel labels</h3>
-            <p>Ridge-regularized training and covariance-shrinkage approaches for training estimators when clean channel-state information is unavailable.</p>
+            <h3>Attention transformers that output linear estimators</h3>
+            <p>Attention-aided MMSE (A-MMSE) learns linear channel-estimation filters with an attention transformer and estimates with a single linear operation, without exact channel covariance; a rank-adaptive extension trades performance for complexity at deployment. (C1, J2)</p>
           </article>
           <article>
-            <h3>Generative signal priors and joint decoding</h3>
-            <p>Diffusion-based channel priors, BCJR decoding, and extrinsic message passing for pilot-limited MIMO systems.</p>
+            <h3>Learning without clean labels</h3>
+            <p>A ridge-regularized objective and covariance-shrinkage surrogate targets train A-MMSE from noisy channel samples, closing most of the gap to clean-label training at high SNR. (J1)</p>
           </article>
         </div>
         <p style="margin-top:27px"><a href="publications.html">See related publications →</a></p>
