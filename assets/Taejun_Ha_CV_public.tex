@@ -193,6 +193,9 @@
 
 \begin{center}
     \small{
+        \socialicon{\faHome}
+        \href{https://tj-ha.github.io}{Homepage}
+        $\vert$
         \socialicon{\faGraduationCap}
         \href{https://scholar.google.com/citations?user=SCbCRH0AAAAJ}{Google Scholar}
         $\vert$
@@ -213,14 +216,17 @@
 \vspace{1mm}
 
 \small{
-Wireless, communication, and information theory for AI: wireless system design for distributed
-and edge learning and inference, AI-native 6G networks, and information-theoretic tools for
-estimation and learning under communication constraints. Current work develops machine learning
-for physical-layer wireless communications: model-based deep learning for channel estimation,
-attention transformers and generative models (e.g.\ diffusion) as learned signal priors, joint
-channel estimation and decoding, and low-complexity receiver design under limited pilots and
-imperfect training labels. Broader interests include MIMO transceiver optimization and
-virtualized RAN.
+Machine learning with a focus on generative models and probabilistic inference: diffusion and
+score-based models as learned priors within structured message-passing inference (e.g.\
+expectation propagation), attention transformers that produce interpretable linear estimators,
+and learning from noisy labels without clean ground truth. Estimation and
+information theory to keep the uncertainty of learned models valid and to quantify
+what mismatched priors cost downstream inference (e.g.\ mismatched estimation and
+relative entropy). Applications to wireless communications, where physical models and
+channel codes supply exact structure to combine with learned components (channel estimation;
+joint estimation and decoding in coded MIMO). Broader interests include communication for AI:
+distributed estimation and learning under communication constraints, and AI-native 6G
+networks.
 }
 
 \vspace{-2mm}
@@ -242,7 +248,8 @@ virtualized RAN.
 
 \resumeItemListStart
 \item Advisor: Prof. Jeonghun Park
-\item Thesis: Learning Linear Filters for OFDM Channel Estimation Using an Attention Transformer
+\item Thesis: Learning Linear MMSE Filters with Attention Transformers for OFDM Channel Estimation:
+Complexity Adaptivity and Clean-Label-Free Training
 \resumeItemListEnd
 
 \resumeSubheading
@@ -286,25 +293,25 @@ virtualized RAN.
 ``Attention-Aided MMSE with Ridge Denoising: How to Train under Noisy Channel Samples,''
 \textit{IEEE Transactions on Vehicular Technology}, 2026.
 [\href{https://ieeexplore.ieee.org/document/11727563}{IEEE Xplore}]
-[\href{https://arxiv.org/abs/2608.15945}{Arxiv}]
+[\href{https://arxiv.org/abs/2608.15945}{arXiv}]
 (Published)
 
 \item[\textbf{[J.2]}]
 \textbf{T. Ha}, C. Jung, H. Kim, J. Park, and J. Park,
 ``Learning MMSE Filters for OFDM Channel Estimation: Attention Transformer Gains at Linear
 Inference,''
-\textit{IEEE Transactions on Wireless Communications}, 2026.
+\textit{IEEE Transactions on Wireless Communications}, vol.~25, pp.~27680--27695, 2026.
 [\href{https://ieeexplore.ieee.org/document/11812749}{IEEE Xplore}]
-[\href{https://arxiv.org/abs/2506.00452}{Arxiv}]
+[\href{https://arxiv.org/abs/2506.00452}{arXiv}]
 (Published)
 
 \item[\textbf{[J.3]}]
 C. Jung, \textbf{T. Ha}, H. Kim, and J. Park,
 ``Energy-Efficient State Estimation with 1-Bit Sensing: A Bussgang-Kalman Framework for
 Internet of Things,''
-\textit{IEEE Internet of Things Journal}, 2026.
+\textit{IEEE Internet of Things Journal}, vol.~13, no.~21, pp.~50357--50373, 2026.
 [\href{https://ieeexplore.ieee.org/document/11661306}{IEEE Xplore}]
-[\href{https://arxiv.org/abs/2507.17284}{Arxiv}]
+[\href{https://arxiv.org/abs/2507.17284}{arXiv}]
 (Published)
 
 \item[\textbf{[J.4]}]
@@ -324,7 +331,7 @@ Pacific Grove, CA, USA, 2025.
 \textbf{T. Ha}, H. Kim, and J. Park,
 ``Learned Diffusion Channel Priors for Coded MIMO Turbo Receivers,'' submitted to \textit{IEEE International Conference on Communications (ICC)},
 Washington, DC, USA, 2027.
-[\href{https://arxiv.org/abs/2611.02486}{Arxiv}]
+[\href{https://arxiv.org/abs/2611.02486}{arXiv}]
 (Under Review)
 
 \vspace{1mm}
@@ -363,27 +370,30 @@ Applicant: Yonsei University Industry-Academic Cooperation Foundation. (pending)
 
 \resumeItemListStart
 
-\item Host: Prof. Hyeji Kim
+\item Host: Prof. Hyeji Kim (remote research collaboration since Jan 2026)
 
 \item Research topic: Diffusion-based joint channel estimation and decoding for
 pilot-limited MIMO.
 
-\item Method: Learned diffusion prior for the channel, BCJR decoder as an exact
-symbol denoiser, coupled by extrinsic message passing.
+\item Turned a learned diffusion denoiser into a matrix-valued expectation-propagation (EP)
+site for a coded MIMO turbo receiver, taking the channel mean from the network output and the
+covariance from its Jacobian.
 
-\item Developed a ridge-regularized training objective and covariance-shrinkage surrogate
-targets that allow attention-based channel estimators to be trained without clean CSI
-labels, closing most of the gap to clean-label training at high SNR [J.1].
+\item Traced receiver divergence to indefinite learned Jacobians and bounded the site with a
+Hermitian-PSD floor; 1.41 dB lower SNR than a GMM prior learned from the same channels at
+BLER 0.1 [C.2].
 
 \resumeItemListEnd
 
 \resumeSubheading
 {Yonsei University}
 {Seoul, South Korea}
-{Graduate Research Assistant (Undergraduate Research Intern, May 2024 -- Feb 2025), Advisor: Prof. Jeonghun Park}
+{Graduate Research Assistant (Undergraduate Research Intern, May 2024 -- Feb 2025)}
 {May 2024 -- Present}
 
 \resumeItemListStart
+
+\item Advisor: Prof. Jeonghun Park
 
 \item
 \textbf{6GARROW: 6G AI-Native Integrated RAN-Core Networks}
@@ -407,6 +417,12 @@ developed a two-stage Attention encoder and a rank-adaptive extension for a flex
 performance-complexity trade-off. Presented at \textbf{Asilomar 2025} [C.1] and
 extended into a journal version \textbf{published in IEEE Trans. Wireless
 Communications} [J.2].
+
+\item
+Extended A-MMSE to training without clean CSI labels with a ridge-regularized objective and
+covariance-shrinkage surrogate targets, closing most of the gap to clean-label training at
+high SNR; published in \textbf{IEEE Trans. Vehicular Technology} [J.1], in collaboration
+with Prof. Hyeji Kim.
 
 \resumeItemListEnd
 
